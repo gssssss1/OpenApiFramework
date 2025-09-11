@@ -31,6 +31,7 @@ public class OpenAIClient {
         this.apiKey = apiKey;
         this.baseUrl = baseUrl;
         this.objectMapper = new ObjectMapper();
+        this.objectMapper.configure(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     }
     
     /**
@@ -45,6 +46,7 @@ public class OpenAIClient {
             connection.setRequestMethod("POST");
             connection.setRequestProperty("Authorization", "Bearer " + apiKey);
             connection.setRequestProperty("Content-Type", "application/json");
+            connection.setRequestProperty("Accept", "application/json");
             connection.setDoOutput(true);
             connection.setConnectTimeout(30000);
             connection.setReadTimeout(60000);
@@ -69,7 +71,7 @@ public class OpenAIClient {
                 }
             }
             
-            if (responseCode != 200) {
+            if (responseCode < 200 || responseCode >= 300) {
                 throw new OpenAIException("API request failed with status: " + responseCode 
                     + ", body: " + response.toString());
             }
@@ -78,6 +80,55 @@ public class OpenAIClient {
             
         } catch (Exception e) {
             throw new OpenAIException("Failed to create chat completion", e);
+        }
+    }
+    
+    /**
+     * Create a text completion request
+     */
+    public CompletionResponse createCompletion(CompletionRequest request) throws OpenAIException {
+        try {
+            String requestBody = objectMapper.writeValueAsString(request);
+            
+            URL url = new URL(baseUrl + "/completions");
+            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("POST");
+            connection.setRequestProperty("Authorization", "Bearer " + apiKey);
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setRequestProperty("Accept", "application/json");
+            connection.setDoOutput(true);
+            connection.setConnectTimeout(30000);
+            connection.setReadTimeout(60000);
+            
+            // Send request
+            try (OutputStream os = connection.getOutputStream()) {
+                byte[] input = requestBody.getBytes(StandardCharsets.UTF_8);
+                os.write(input, 0, input.length);
+            }
+            
+            // Read response
+            int responseCode = connection.getResponseCode();
+            InputStream inputStream = responseCode >= 200 && responseCode < 300 
+                ? connection.getInputStream() 
+                : connection.getErrorStream();
+            
+            StringBuilder response = new StringBuilder();
+            try (BufferedReader br = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
+                String responseLine;
+                while ((responseLine = br.readLine()) != null) {
+                    response.append(responseLine.trim());
+                }
+            }
+            
+            if (responseCode < 200 || responseCode >= 300) {
+                throw new OpenAIException("API request failed with status: " + responseCode 
+                    + ", body: " + response.toString());
+            }
+            
+            return objectMapper.readValue(response.toString(), CompletionResponse.class);
+            
+        } catch (Exception e) {
+            throw new OpenAIException("Failed to create completion", e);
         }
     }
     

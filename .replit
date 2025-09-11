@@ -18,9 +18,9 @@ args = "OpenAI Framework"
 name = "OpenAI Framework"
 author = "agent"
 
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "mvn exec:java"
-
 [workflows.workflow.metadata]
 outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "mvn compile exec:java"

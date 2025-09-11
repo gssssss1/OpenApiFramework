@@ -1,6 +1,8 @@
 /home/runner/workspace/src/main/java/com/openai/framework/ChatCompletionResponse.java
+/home/runner/workspace/src/main/java/com/openai/framework/CompletionRequest.java
 /home/runner/workspace/src/main/java/com/openai/framework/OpenAIClient.java
 /home/runner/workspace/src/main/java/com/openai/framework/OpenAIException.java
+/home/runner/workspace/src/main/java/com/openai/framework/CompletionResponse.java
 /home/runner/workspace/src/main/java/com/openai/framework/example/Example.java
 /home/runner/workspace/src/main/java/com/openai/framework/ChatMessage.java
 /home/runner/workspace/src/main/java/com/openai/framework/ChatCompletionRequest.java
