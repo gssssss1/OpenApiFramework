@@ -2,6 +2,7 @@ package com.ai.framework.core;
 
 import java.util.List;
 import java.util.Map;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  * Universal chat completion request that works across different AI providers
@@ -17,6 +18,15 @@ public class ChatCompletionRequest {
     private List<String> stop;
     private Boolean stream;
     private String user;
+    
+    // Tool calling support (OpenAI 2024 schema)
+    private List<Tool> tools;
+    
+    @JsonProperty("tool_choice")
+    private ToolChoice toolChoice;
+    
+    @JsonProperty("parallel_tool_calls")
+    private Boolean parallelToolCalls;
     
     // Provider-specific extensions
     private Map<String, Object> providerExtras;
@@ -55,6 +65,15 @@ public class ChatCompletionRequest {
     
     public String getUser() { return user; }
     public void setUser(String user) { this.user = user; }
+    
+    public List<Tool> getTools() { return tools; }
+    public void setTools(List<Tool> tools) { this.tools = tools; }
+    
+    public ToolChoice getToolChoice() { return toolChoice; }
+    public void setToolChoice(ToolChoice toolChoice) { this.toolChoice = toolChoice; }
+    
+    public Boolean getParallelToolCalls() { return parallelToolCalls; }
+    public void setParallelToolCalls(Boolean parallelToolCalls) { this.parallelToolCalls = parallelToolCalls; }
     
     public Map<String, Object> getProviderExtras() { return providerExtras; }
     public void setProviderExtras(Map<String, Object> providerExtras) { this.providerExtras = providerExtras; }

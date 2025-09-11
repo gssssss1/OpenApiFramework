@@ -80,6 +80,11 @@
             <artifactId>slf4j-api</artifactId>
             <version>${slf4j.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${slf4j.version}</version>
+        </dependency>
 
         <!-- JUnit 5 for testing -->
         <dependency>
@@ -113,7 +118,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.0</version>
                 <configuration>
-                    <mainClass>com.openai.framework.example.Example</mainClass>
+                    <mainClass>com.ai.framework.example.EnterpriseAIExample</mainClass>
                 </configuration>
             </plugin>
         </plugins>

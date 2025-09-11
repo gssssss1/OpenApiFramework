@@ -9,14 +9,16 @@
 /home/runner/workspace/src/main/java/com/ai/framework/core/ChatCompletionResponse.java
 /home/runner/workspace/src/main/java/com/openai/framework/CompletionRequest.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/TimeoutException.java
+/home/runner/workspace/src/main/java/com/ai/framework/example/ToolCallingCompleteExample.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/TextCompletionResponse.java
 /home/runner/workspace/src/main/java/com/ai/framework/config/DefaultFrameworkConfig.java
+/home/runner/workspace/src/main/java/com/ai/framework/core/ToolCallHandler.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/DefaultTextCompletionService.java
 /home/runner/workspace/src/main/java/com/ai/framework/transport/TransportConfig.java
 /home/runner/workspace/src/main/java/com/ai/framework/transport/HttpTransportClient.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/RateLimitException.java
-/home/runner/workspace/src/main/java/com/ai/framework/core/Message.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/AIClientBuilder.java
+/home/runner/workspace/src/main/java/com/ai/framework/core/Message.java
 /home/runner/workspace/src/main/java/com/ai/framework/transport/TransportResponse.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/ImageService.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/ModelRegistry.java
@@ -26,6 +28,7 @@
 /home/runner/workspace/src/main/java/com/ai/framework/core/DefaultModerationService.java
 /home/runner/workspace/src/main/java/com/ai/framework/example/EnterpriseAIExample.java
 /home/runner/workspace/src/main/java/com/openai/framework/ChatCompletionRequest.java
+/home/runner/workspace/src/main/java/com/ai/framework/example/ToolCallingExample.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/EmbeddingsResponse.java
 /home/runner/workspace/src/main/java/com/ai/framework/interceptors/LoggingInterceptor.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/AIException.java
@@ -35,6 +38,7 @@
 /home/runner/workspace/src/main/java/com/ai/framework/core/EmbeddingsService.java
 /home/runner/workspace/src/main/java/com/openai/framework/CompletionResponse.java
 /home/runner/workspace/src/main/java/com/openai/framework/example/Example.java
+/home/runner/workspace/src/main/java/com/ai/framework/core/ToolUtils.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/TextCompletionRequest.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/AIClient.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/ChatCompletionRequest.java
@@ -42,6 +46,8 @@
 /home/runner/workspace/src/main/java/com/ai/framework/transport/TransportChunk.java
 /home/runner/workspace/src/main/java/com/ai/framework/config/FrameworkConfig.java
 /home/runner/workspace/src/main/java/com/ai/framework/interceptors/Interceptor.java
+/home/runner/workspace/src/main/java/com/ai/framework/core/ToolExecutor.java
+/home/runner/workspace/src/main/java/com/ai/framework/core/ToolChoice.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/EmbeddingsRequest.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/TextCompletionService.java
 /home/runner/workspace/src/main/java/com/ai/framework/interceptors/InterceptorChain.java
@@ -51,6 +57,7 @@
 /home/runner/workspace/src/main/java/com/ai/framework/transport/SimpleTransportRequest.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/AuthenticationException.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/ImageEditResponse.java
+/home/runner/workspace/src/main/java/com/ai/framework/core/FunctionDefinition.java
 /home/runner/workspace/src/main/java/com/ai/framework/config/ProviderConfig.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/ModerationService.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/TextCompletionChunk.java
@@ -60,6 +67,7 @@
 /home/runner/workspace/src/main/java/com/ai/framework/core/DefaultEmbeddingsService.java
 /home/runner/workspace/src/main/java/com/ai/framework/interceptors/RetryInterceptor.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/ImageGenerationRequest.java
+/home/runner/workspace/src/main/java/com/ai/framework/core/Tool.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/ChatCompletionService.java
 /home/runner/workspace/src/main/java/com/ai/framework/config/ObservabilityConfig.java
 /home/runner/workspace/src/main/java/com/openai/framework/ChatCompletionResponse.java
@@ -67,3 +75,5 @@
 /home/runner/workspace/src/main/java/com/ai/framework/core/ProviderInfo.java
 /home/runner/workspace/src/main/java/com/openai/framework/OpenAIException.java
 /home/runner/workspace/src/main/java/com/ai/framework/core/Usage.java
+/home/runner/workspace/src/main/java/com/ai/framework/core/ToolMessage.java
+/home/runner/workspace/src/main/java/com/ai/framework/core/ToolCall.java

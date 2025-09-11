@@ -18,6 +18,14 @@ args = "OpenAI Framework"
 task = "workflow.run"
 args = "Enterprise AI Framework"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Tool Calling Demo"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Complete Tool Demo"
+
 [[workflows.workflow]]
 name = "OpenAI Framework"
 author = "agent"
@@ -36,6 +44,28 @@ author = "agent"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "mvn compile exec:java -Dexec.mainClass=\"com.ai.framework.example.EnterpriseAIExample\""
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "Tool Calling Demo"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "mvn compile exec:java -Dexec.mainClass=\"com.ai.framework.example.ToolCallingExample\""
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "Complete Tool Demo"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "mvn compile exec:java -Dexec.mainClass=\"com.ai.framework.example.ToolCallingCompleteExample\""
 
 [workflows.workflow.metadata]
 outputType = "console"
