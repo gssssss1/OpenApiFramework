@@ -1,0 +1,8 @@
+com/openai/framework/OpenAIException.class
+com/openai/framework/example/Example.class
+com/openai/framework/ChatCompletionResponse$Usage.class
+com/openai/framework/OpenAIClient.class
+com/openai/framework/ChatCompletionResponse.class
+com/openai/framework/ChatCompletionRequest.class
+com/openai/framework/ChatCompletionResponse$Choice.class
+com/openai/framework/ChatMessage.class
