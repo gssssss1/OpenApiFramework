@@ -32,6 +32,13 @@ public class ChatCompletionChunk {
     public List<ChoiceDelta> getChoices() { return choices; }
     public void setChoices(List<ChoiceDelta> choices) { this.choices = choices; }
     
+    public MessageDelta getDelta() {
+        if (choices != null && !choices.isEmpty()) {
+            return choices.get(0).getDelta();
+        }
+        return null;
+    }
+    
     // Inner class for streaming deltas
     public static class ChoiceDelta {
         private Integer index;
